@@ -25,7 +25,9 @@ public class Events {
                 mob.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
                 mob.getPersistentData().remove(SitAndReadGoal.BOOK_TAG);
             }
+            mob.goalSelector.addGoal(0, new OrderGoal(mob));
             mob.goalSelector.addGoal(1, new SitAndReadGoal(mob));
+            mob.goalSelector.addGoal(2, new TalkGoal(mob));
         }
 
         // Limpa assentos que sobraram de uma sessão anterior

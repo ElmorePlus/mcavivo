@@ -1,8 +1,6 @@
 package com.mcavivo;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -32,6 +30,7 @@ public class SitAndReadGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (mob.getPersistentData().getInt(OrderGoal.ORDER) != OrderGoal.NONE) return false;
         if (mob.isPassenger() || mob.isSleeping() || mob.isBaby() || !mob.level().isDay()) return false;
         if (mob.getRandom().nextInt(400) != 0) return false;
         chair = BlockPos.findClosestMatch(mob.blockPosition(), 8, 2, this::isFreeChair).orElse(null);
@@ -81,16 +80,8 @@ public class SitAndReadGoal extends Goal {
 
     private void sit() {
         mob.getNavigation().stop();
-        seat = new ArmorStand(EntityType.ARMOR_STAND, mob.level());
-        CompoundTag tag = seat.saveWithoutId(new CompoundTag());
-        tag.putBoolean("Marker", true);
-        tag.putBoolean("Invisible", true);
-        seat.load(tag);
         // Ajuste o 0.5 se o aldeão ficar alto ou baixo demais
-        seat.setPos(chair.getX() + 0.5, chair.getY() + 0.5, chair.getZ() + 0.5);
-        seat.addTag(SEAT_TAG);
-        mob.level().addFreshEntity(seat);
-        mob.startRiding(seat, true);
+        seat = Seats.sit(mob, chair.getX() + 0.5, chair.getY() + 0.5, chair.getZ() + 0.5);
 
         if (mob.getOffhandItem().isEmpty()) {
             mob.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.BOOK));

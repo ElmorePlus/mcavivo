@@ -13,6 +13,7 @@ public class McaVivo {
     public McaVivo() {
         Network.register();
         MinecraftForge.EVENT_BUS.register(new Events());
+        MinecraftForge.EVENT_BUS.register(new ChatOrders());
     }
 
     public static boolean isMcaVillager(Entity entity) {

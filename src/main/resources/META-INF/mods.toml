@@ -4,7 +4,7 @@ license="GPL-3.0-only"
 
 [[mods]]
 modId="mcavivo"
-version="0.1.0"
+version="0.2.0"
 displayName="MCA Vivo"
 description="Extensão do MCA Reborn com aldeões mais expressivos."
 
